@@ -188,6 +188,17 @@ El programa no se encargará de administrar completamente el almacenamiento de l
 | Robi | Relación entre el diseño y los requerimientos y Organización y priorización de actividades | Vincular cada requerimiento funcional y no funcional con las representaciones de diseño, definir los niveles de prioridad (alta, media, baja) y establecer el calendario de realización de cada actividad. |
 | Dafne | Distribución de actividades y Modificaciones del proyecto | Definir y equilibrar las responsabilidades de cada integrante del equipo, documentar los cambios realizados respecto a las actividades 9 y 11, justificar cada modificación y verificar que el documento mantenga coherencia. |
 
+### Tecnologías utilizadas
+
+- **Plataforma:** aplicación de escritorio para Windows 10 y Windows 11.
+- **Distribución:** Microsoft Store.
+- **Almacenamiento:** índice local con los metadatos básicos de los archivos (nombre, ubicación, tipo, tamaño y fecha de modificación).
+- **Arquitectura:** módulos separados de selección y configuración, indexación, clasificación, búsqueda e inteligencia artificial.
+- **Inteligencia artificial:** modelo local para funcionar sin internet, con apoyo opcional de un servicio en la nube solo con permiso del usuario y únicamente con metadatos.
+- **Interfaz:** menús y mensajes en español.
+- **Control de versiones:** Git y GitHub para el trabajo en equipo.
+- **Documentación:** Markdown (README.md).
+
 ### Conclusión.
 
 En conclusión, este proyecto busca solucionar un problema que muchas personas tienen al utilizar sus computadoras: la desorganización y acumulación de archivos. A través del desarrollo de este programa, se pretende facilitar la búsqueda y clasificación de documentos, fotografías, descargas y otros archivos, evitando que los usuarios pierdan tiempo intentando recordar dónde los guardaron.
