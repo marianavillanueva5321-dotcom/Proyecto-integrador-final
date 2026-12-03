@@ -81,7 +81,9 @@ Necesidades: separar lo laboral de lo personal de forma clara, localizar los doc
 El programa corre localmente en el equipo de cada uno, por lo que no hay un rol administrativo aparte. El usuario podrá configurar las carpetas a analizar, el tamaño máximo
 y las reglas de clasificación.
 
-**Alcance y limitaciones.**
+### Alcance y limitaciones.
+
+---
 
 El proyecto consiste en desarrollar un programa que permita organizar, clasificar e indexar los archivos personales almacenados en la computadora del usuario. El sistema tendrá una interfaz en español y funcionará de manera local, sin necesidad de conexión a internet.
 
