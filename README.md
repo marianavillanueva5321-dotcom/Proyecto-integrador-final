@@ -81,6 +81,41 @@ Necesidades: separar lo laboral de lo personal de forma clara, localizar los doc
 El programa corre localmente en el equipo de cada uno, por lo que no hay un rol administrativo aparte. El usuario podrá configurar las carpetas a analizar, el tamaño máximo
 y las reglas de clasificación.
 
+## Requerimientos funcionales
+
+**RF-01. Selección de carpetas a escanear:** El sistema le permitirá al usuario elegir una o varias carpetas de su equipo para su análisis. Resultado: se examinan únicamente los directorios seleccionados.
+
+**RF-02. Archivos indexados:** El sistema buscará dentro de las carpetas elegidas, incluyendo las subcarpetas, y de cada archivo guardará su nombre, ubicación, tipo, tamaño y fecha de modificación. Resultado: un índice con todos los archivos que se han encontrado.
+
+**RF-03. Clasificación automática por categoría:** El sistema asignará a cada archivo una de las categorías: trabajo, personales, descargados o gran tamaño, según la carpeta donde se encuentre, su tipo y su tamaño. Resultado: cada archivo indexado queda asociado a una categoría.
+
+**RF-04. Buscar archivos:** El sistema permitirá buscar por nombre completo o por nombre parcial, y permitirá también filtrar por tipo o categoría. Resultado: una lista de archivos coincidentes que muestra el nombre, ubicación y tamaño de cada archivo.
+
+**RF-05. Buscar por categoría:** El sistema mostrará el listado de archivos de la categoría seleccionada por el usuario. Resultado: el usuario ve por separado todos sus archivos de trabajo, los personales, los descargados o de gran tamaño.
+
+**RF-06. Lista de archivos pesados:** El sistema mostrará los archivos que superen cierto tamaño límite (configurable por el usuario) ordenados de mayor a menor tamaño. Resultado: el usuario detecta los archivos que más espacio ocupan.
+
+**RF-07. Comprobación de descargas olvidadas:** El sistema mostrará los archivos de la carpeta de descargas que tengan más de cierta cantidad de días sin ser modificados (configurable). Resultado: una lista de descargas de las que el usuario probablemente ya se había olvidado.
+
+**RF-08. Abrir la ubicación del archivo:** A partir de un resultado de búsqueda, el sistema permitirá abrir la carpeta donde se localiza el archivo. Resultado: el usuario llega directamente al archivo sin tener que buscarlo manualmente.
+
+**RF-09. Actualización del índice:** El sistema permitirá volver a procesar las carpetas, incluyendo archivos nuevos y eliminando los que ya no existan, conservando las categorías cambiadas manualmente o aceptadas desde la IA. Resultado: el índice se mantiene actualizado de acuerdo con el estado actual de las carpetas.
+
+**RF-10. Cambio manual de categoría:** El sistema permitirá al usuario modificar la categoría asignada a un archivo sin cambiar su ubicación original. Resultado: la clasificación se corrige y se conserva para futuras consultas.
+
+**RF-11. Análisis con IA:** El sistema incluirá un modelo de inteligencia artificial que se ejecutará de forma local y analizará los archivos que el usuario seleccione, tomando en cuenta únicamente sus datos básicos (nombre, tipo, tamaño y fecha). A partir de ese análisis, el sistema sugerirá una categoría para cada archivo y el usuario podrá aceptar o rechazar la sugerencia. Resultado: cada archivo analizado recibe una categoría sugerida y, si el usuario la acepta, queda asignada y se conserva al actualizar el índice; si la rechaza, se mantiene la categoría que tenía.
+
+## Requerimientos no funcionales
+
+**RNF-01. Rendimiento de indexación:** El sistema indexará no menos de 10,000 archivos en un tiempo máximo de 2 minutos.
+
+**RNF-02. Rendimiento de búsqueda:** Una búsqueda regresará resultados en menos de 3 segundos con un índice de hasta 50 mil archivos.
+
+**RNF-03. Seguridad y privacidad:** El sistema no modificará, moverá ni eliminará archivos del usuario (solamente los lee y los registra). La indexación, clasificación y búsqueda funcionarán en modo local. Las funciones de IA solo se activarán con permiso del usuario y, cuando usen internet, enviarán únicamente datos básicos del archivo, nunca su contenido.
+
+**RNF-04. Usabilidad:** Alguien que lo utilice por primera vez podrá indexar una carpeta y realizar una búsqueda en menos de 5 minutos sin ayuda externa. Los menús y mensajes serán en español.
+
+
 ### Alcance y limitaciones.
 
 ---
@@ -122,8 +157,41 @@ Tiempo de desarrollo: por tratarse de un proyecto académico, las funciones se l
 La solución propuesta llegará hasta el desarrollo de un programa funcional que permita seleccionar carpetas, indexar archivos, clasificarlos, buscarlos y consultar su información. También permitirá identificar archivos pesados y descargas antiguas para que el usuario pueda decidir qué hacer con ellos.
 El programa no se encargará de administrar completamente el almacenamiento de la computadora ni de realizar limpieza automática. Su función principal será facilitar la localización y organización de los archivos mediante un índice que el usuario pueda consultar y actualizar cuando lo necesite.
 
+
+## Organización y priorización de actividades
+
+- **Alta:** Actividades indispensables para que el proyecto pueda avanzar.
+- **Media:** Actividades importantes, pero que pueden desarrollarse después de completar las tareas principales.
+- **Baja:** Mejoras adicionales que no impiden el funcionamiento principal del sistema.
+
+| Actividad | Prioridad | Semana 1 | Semana 2 | Semana 3 | Semana 4 |
+|---|---|:---:|:---:|:---:|:---:|
+| 1. Definir datos del índice | Alta | X | | | |
+| 2. Selección de carpetas y escaneo (RF-01, RF-02) | Alta | X | | | |
+| 3. Clasificación automática con orden de prioridad (RF-03) | Alta | | X | | |
+| 4. Diseño de la interfaz en español (RNF-04) | Alta | | X | | |
+| 5. Búsqueda por nombre, tipo y categoría (RF-04, RF-05) | Alta | | X | | |
+| 6. Integrar el modelo de IA local y las sugerencias de categoría (RF-11) | Alta | | | X | |
+| 7. Pruebas de rendimiento, privacidad y usabilidad (RNF-01 a RNF-04) | Media | | | | X |
+| 8. Lista de archivos pesados y descargas olvidadas (RF-06, RF-07) | Media | | | X | |
+| 9. Abrir ubicación del archivo (RF-08) | Media | | | X | |
+| 10. Cambiar categoría manualmente (RF-10) | Media | | | X | |
+| 11. Actualizar el índice conservando las categorías cambiadas (RF-09) | Media | | | X | |
+| 12. Corregir errores y hacer ajustes finales | Media | | | | X |
+| 13. Manual breve de uso y documentación | Baja | | | | X |
+
+## Distribución de responsabilidades
+
+| Integrante | Actividades asignadas | Tareas a realizar |
+|------------|-----------------------|-------------------|
+| Mariana | Descripción general de la solución y Diseño del sistema | Redactar el panorama general del problema y del funcionamiento de la aplicación para Windows 10 y Windows 11, describir los módulos principales y la experiencia de uso, y estructurar el diseño del sistema para que sea claro y consistente. |
+| Robi | Relación entre el diseño y los requerimientos y Organización y priorización de actividades | Vincular cada requerimiento funcional y no funcional con las representaciones de diseño, definir los niveles de prioridad (alta, media, baja) y establecer el calendario de realización de cada actividad. |
+| Dafne | Distribución de actividades y Modificaciones del proyecto | Definir y equilibrar las responsabilidades de cada integrante del equipo, documentar los cambios realizados respecto a las actividades 9 y 11, justificar cada modificación y verificar que el documento mantenga coherencia. |
+
 ### Conclusión.
 
 En conclusión, este proyecto busca solucionar un problema que muchas personas tienen al utilizar sus computadoras: la desorganización y acumulación de archivos. A través del desarrollo de este programa, se pretende facilitar la búsqueda y clasificación de documentos, fotografías, descargas y otros archivos, evitando que los usuarios pierdan tiempo intentando recordar dónde los guardaron.
 Con las funciones de indexación, clasificación automática y búsqueda por categorías, el usuario podrá tener un mejor control de sus archivos y encontrar más fácilmente los que necesita. Aunque el programa tendrá algunas limitaciones, como funcionar únicamente en Windows 10 y Windows 11, consideramos que será una herramienta útil y práctica.
 Finalmente, este proyecto nos permitirá aplicar nuestros conocimientos de programación para desarrollar una solución a un problema de la vida cotidiana, creando un programa que facilite la organización y el manejo de archivos personales.
+
+
