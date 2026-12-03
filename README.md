@@ -81,3 +81,58 @@ Necesidades: separar lo laboral de lo personal de forma clara, localizar los doc
 El programa corre localmente en el equipo de cada uno, por lo que no hay un rol administrativo aparte. El usuario podrá configurar las carpetas a analizar, el tamaño máximo
 y las reglas de clasificación.
 
+## Requerimientos funcionales
+
+**RF-01. Selección de carpetas a escanear:** El sistema le permitirá al usuario elegir una o varias carpetas de su equipo para su análisis. Resultado: se examinan únicamente los directorios seleccionados.
+
+**RF-02. Archivos indexados:** El sistema buscará dentro de las carpetas elegidas, incluyendo las subcarpetas, y de cada archivo guardará su nombre, ubicación, tipo, tamaño y fecha de modificación. Resultado: un índice con todos los archivos que se han encontrado.
+
+**RF-03. Clasificación automática por categoría:** El sistema asignará a cada archivo una de las categorías: trabajo, personales, descargados o gran tamaño, según la carpeta donde se encuentre, su tipo y su tamaño. Resultado: cada archivo indexado queda asociado a una categoría.
+
+**RF-04. Buscar archivos:** El sistema permitirá buscar por nombre completo o por nombre parcial, y permitirá también filtrar por tipo o categoría. Resultado: una lista de archivos coincidentes que muestra el nombre, ubicación y tamaño de cada archivo.
+
+**RF-05. Buscar por categoría:** El sistema mostrará el listado de archivos de la categoría seleccionada por el usuario. Resultado: el usuario ve por separado todos sus archivos de trabajo, los personales, los descargados o de gran tamaño.
+
+**RF-06. Lista de archivos pesados:** El sistema mostrará los archivos que superen cierto tamaño límite (configurable por el usuario) ordenados de mayor a menor tamaño. Resultado: el usuario detecta los archivos que más espacio ocupan.
+
+**RF-07. Comprobación de descargas olvidadas:** El sistema mostrará los archivos de la carpeta de descargas que tengan más de cierta cantidad de días sin ser modificados (configurable). Resultado: una lista de descargas de las que el usuario probablemente ya se había olvidado.
+
+**RF-08. Abrir la ubicación del archivo:** A partir de un resultado de búsqueda, el sistema permitirá abrir la carpeta donde se localiza el archivo. Resultado: el usuario llega directamente al archivo sin tener que buscarlo manualmente.
+
+**RF-09. Actualización del índice:** El sistema permitirá volver a procesar las carpetas, incluyendo archivos nuevos y eliminando los que ya no existan, conservando las categorías cambiadas manualmente o aceptadas desde la IA. Resultado: el índice se mantiene actualizado de acuerdo con el estado actual de las carpetas.
+
+**RF-10. Cambio manual de categoría:** El sistema permitirá al usuario modificar la categoría asignada a un archivo sin cambiar su ubicación original. Resultado: la clasificación se corrige y se conserva para futuras consultas.
+
+**RF-11. Análisis con IA:** El sistema incluirá un modelo de inteligencia artificial que se ejecutará de forma local y analizará los archivos que el usuario seleccione, tomando en cuenta únicamente sus datos básicos (nombre, tipo, tamaño y fecha). A partir de ese análisis, el sistema sugerirá una categoría para cada archivo y el usuario podrá aceptar o rechazar la sugerencia. Resultado: cada archivo analizado recibe una categoría sugerida y, si el usuario la acepta, queda asignada y se conserva al actualizar el índice; si la rechaza, se mantiene la categoría que tenía.
+
+## Requerimientos no funcionales
+
+**RNF-01. Rendimiento de indexación:** El sistema indexará no menos de 10,000 archivos en un tiempo máximo de 2 minutos.
+
+**RNF-02. Rendimiento de búsqueda:** Una búsqueda regresará resultados en menos de 3 segundos con un índice de hasta 50 mil archivos.
+
+**RNF-03. Seguridad y privacidad:** El sistema no modificará, moverá ni eliminará archivos del usuario (solamente los lee y los registra). La indexación, clasificación y búsqueda funcionarán en modo local. Las funciones de IA solo se activarán con permiso del usuario y, cuando usen internet, enviarán únicamente datos básicos del archivo, nunca su contenido.
+
+**RNF-04. Usabilidad:** Alguien que lo utilice por primera vez podrá indexar una carpeta y realizar una búsqueda en menos de 5 minutos sin ayuda externa. Los menús y mensajes serán en español.
+
+## Organización y priorización de actividades
+
+- **Alta:** Actividades indispensables para que el proyecto pueda avanzar.
+- **Media:** Actividades importantes, pero que pueden desarrollarse después de completar las tareas principales.
+- **Baja:** Mejoras adicionales que no impiden el funcionamiento principal del sistema.
+
+| Actividad | Prioridad | Semana 1 | Semana 2 | Semana 3 | Semana 4 |
+|---|---|:---:|:---:|:---:|:---:|
+| 1. Definir datos del índice | Alta | X | | | |
+| 2. Selección de carpetas y escaneo (RF-01, RF-02) | Alta | X | | | |
+| 3. Clasificación automática con orden de prioridad (RF-03) | Alta | | X | | |
+| 4. Diseño de la interfaz en español (RNF-04) | Alta | | X | | |
+| 5. Búsqueda por nombre, tipo y categoría (RF-04, RF-05) | Alta | | X | | |
+| 6. Integrar el modelo de IA local y las sugerencias de categoría (RF-11) | Alta | | | X | |
+| 7. Pruebas de rendimiento, privacidad y usabilidad (RNF-01 a RNF-04) | Media | | | | X |
+| 8. Lista de archivos pesados y descargas olvidadas (RF-06, RF-07) | Media | | | X | |
+| 9. Abrir ubicación del archivo (RF-08) | Media | | | X | |
+| 10. Cambiar categoría manualmente (RF-10) | Media | | | X | |
+| 11. Actualizar el índice conservando las categorías cambiadas (RF-09) | Media | | | X | |
+| 12. Corregir errores y hacer ajustes finales | Media | | | | X |
+| 13. Manual breve de uso y documentación | Baja | | | | X |
