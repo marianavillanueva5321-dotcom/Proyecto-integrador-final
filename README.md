@@ -115,6 +115,49 @@ y las reglas de clasificación.
 
 **RNF-04. Usabilidad:** Alguien que lo utilice por primera vez podrá indexar una carpeta y realizar una búsqueda en menos de 5 minutos sin ayuda externa. Los menús y mensajes serán en español.
 
+
+### Alcance y limitaciones.
+
+---
+
+El proyecto consiste en desarrollar un programa que permita organizar, clasificar e indexar los archivos personales almacenados en la computadora del usuario. El sistema tendrá una interfaz en español y funcionará de manera local, sin necesidad de conexión a internet.
+
+**Las funciones que estarán incluidas son:**
+
+Selección de carpetas: permitirá al usuario elegir las carpetas que desea analizar.
+Indexación de archivos: revisará las carpetas y subcarpetas seleccionadas, registrando el nombre, ubicación, tipo, tamaño y fecha de modificación de cada archivo.
+Clasificación automática: organizará los archivos en las categorías de trabajo, personales, descargados y de gran tamaño.
+Búsqueda de archivos: permitirá localizar documentos por su nombre completo o parcial, tipo y categoría.
+Consulta por categorías: mostrará los archivos separados según su clasificación.
+Identificación de archivos pesados: permitirá detectar cuáles son los archivos que ocupan más espacio en la computadora.
+Revisión de descargas olvidadas: mostrará los archivos de la carpeta de descargas que llevan cierto tiempo sin modificarse.
+Acceso a la ubicación: permitirá abrir directamente la carpeta donde se encuentra el archivo seleccionado.
+Actualización del índice: permitirá volver a analizar las carpetas para registrar archivos nuevos y quitar del índice aquellos que ya no existan.
+Modificación de categorías: el usuario podrá cambiar manualmente la categoría asignada a un archivo cuando sea necesario.
+
+**Funciones que no se desarrollarán en esta etapa:**
+Eliminar o modificar archivos del usuario.
+Realizar limpieza automática del almacenamiento.
+Funciones que requieran internet, como respaldo o sincronización en la nube.
+El programa estará dirigido principalmente a personas que guardan muchos documentos personales, escolares o de trabajo y necesitan una manera más sencilla de encontrarlos y mantenerlos organizados.
+
+**Limitaciones del proyecto**
+Aunque el programa busca facilitar la organización de archivos, tendrá algunas limitaciones durante esta primera etapa de desarrollo:
+
+Compatibilidad: el programa estará diseñado únicamente para Windows 10 y Windows 11, por lo que no se garantiza su funcionamiento en otros sistemas operativos como Linux o macOS.
+Conexión a internet: no contará con funciones que requieran conexión a internet, ya que trabajará directamente desde la computadora.
+Permisos de acceso: no podrá analizar archivos o carpetas que estén protegidos o para los que el usuario no tenga permisos de lectura.
+Clasificación: la organización automática dependerá de las reglas establecidas por el sistema, por lo que algunos archivos podrían necesitar una corrección manual.
+Seguridad de los archivos: el programa solamente registrará y consultará la información de los archivos. No incluirá funciones para eliminarlos, moverlos o modificar su contenido.
+Contenido de los archivos: el sistema no analizará el contenido interno de documentos, fotografías o videos; únicamente utilizará información como el nombre, tipo, ubicación, tamaño y fecha de modificación.
+Recursos disponibles: el rendimiento dependerá de la capacidad de almacenamiento y procesamiento de la computadora donde se ejecute el programa.
+Tiempo de desarrollo: por tratarse de un proyecto académico, las funciones se limitarán a las establecidas en los requerimientos, sin agregar características adicionales que puedan retrasar su desarrollo.
+
+**Delimitación de la solución**
+La solución propuesta llegará hasta el desarrollo de un programa funcional que permita seleccionar carpetas, indexar archivos, clasificarlos, buscarlos y consultar su información. También permitirá identificar archivos pesados y descargas antiguas para que el usuario pueda decidir qué hacer con ellos.
+El programa no se encargará de administrar completamente el almacenamiento de la computadora ni de realizar limpieza automática. Su función principal será facilitar la localización y organización de los archivos mediante un índice que el usuario pueda consultar y actualizar cuando lo necesite.
+
+
 ## Organización y priorización de actividades
 
 - **Alta:** Actividades indispensables para que el proyecto pueda avanzar.
@@ -136,3 +179,19 @@ y las reglas de clasificación.
 | 11. Actualizar el índice conservando las categorías cambiadas (RF-09) | Media | | | X | |
 | 12. Corregir errores y hacer ajustes finales | Media | | | | X |
 | 13. Manual breve de uso y documentación | Baja | | | | X |
+
+## Distribución de responsabilidades
+
+| Integrante | Actividades asignadas | Tareas a realizar |
+|------------|-----------------------|-------------------|
+| Mariana | Descripción general de la solución y Diseño del sistema | Redactar el panorama general del problema y del funcionamiento de la aplicación para Windows 10 y Windows 11, describir los módulos principales y la experiencia de uso, y estructurar el diseño del sistema para que sea claro y consistente. |
+| Robi | Relación entre el diseño y los requerimientos y Organización y priorización de actividades | Vincular cada requerimiento funcional y no funcional con las representaciones de diseño, definir los niveles de prioridad (alta, media, baja) y establecer el calendario de realización de cada actividad. |
+| Dafne | Distribución de actividades y Modificaciones del proyecto | Definir y equilibrar las responsabilidades de cada integrante del equipo, documentar los cambios realizados respecto a las actividades 9 y 11, justificar cada modificación y verificar que el documento mantenga coherencia. |
+
+### Conclusión.
+
+En conclusión, este proyecto busca solucionar un problema que muchas personas tienen al utilizar sus computadoras: la desorganización y acumulación de archivos. A través del desarrollo de este programa, se pretende facilitar la búsqueda y clasificación de documentos, fotografías, descargas y otros archivos, evitando que los usuarios pierdan tiempo intentando recordar dónde los guardaron.
+Con las funciones de indexación, clasificación automática y búsqueda por categorías, el usuario podrá tener un mejor control de sus archivos y encontrar más fácilmente los que necesita. Aunque el programa tendrá algunas limitaciones, como funcionar únicamente en Windows 10 y Windows 11, consideramos que será una herramienta útil y práctica.
+Finalmente, este proyecto nos permitirá aplicar nuestros conocimientos de programación para desarrollar una solución a un problema de la vida cotidiana, creando un programa que facilite la organización y el manejo de archivos personales.
+
+
