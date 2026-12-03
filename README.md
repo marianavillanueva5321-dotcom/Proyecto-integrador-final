@@ -120,7 +120,8 @@ Tiempo de desarrollo: por tratarse de un proyecto académico, las funciones se l
 La solución propuesta llegará hasta el desarrollo de un programa funcional que permita seleccionar carpetas, indexar archivos, clasificarlos, buscarlos y consultar su información. También permitirá identificar archivos pesados y descargas antiguas para que el usuario pueda decidir qué hacer con ellos.
 El programa no se encargará de administrar completamente el almacenamiento de la computadora ni de realizar limpieza automática. Su función principal será facilitar la localización y organización de los archivos mediante un índice que el usuario pueda consultar y actualizar cuando lo necesite.
 
-**Conclusión.**
+### Conclusión.
+
 En conclusión, este proyecto busca solucionar un problema que muchas personas tienen al utilizar sus computadoras: la desorganización y acumulación de archivos. A través del desarrollo de este programa, se pretende facilitar la búsqueda y clasificación de documentos, fotografías, descargas y otros archivos, evitando que los usuarios pierdan tiempo intentando recordar dónde los guardaron.
 Con las funciones de indexación, clasificación automática y búsqueda por categorías, el usuario podrá tener un mejor control de sus archivos y encontrar más fácilmente los que necesita. Aunque el programa tendrá algunas limitaciones, como funcionar únicamente en Windows 10 y Windows 11, consideramos que será una herramienta útil y práctica.
 Finalmente, este proyecto nos permitirá aplicar nuestros conocimientos de programación para desarrollar una solución a un problema de la vida cotidiana, creando un programa que facilite la organización y el manejo de archivos personales.
